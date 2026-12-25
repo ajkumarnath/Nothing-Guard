@@ -3,6 +3,7 @@
 <img src="https://raw.githubusercontent.com/ajkumarnath/Nothing-Guard/main/assets/branding/nothing-guard-banner.png" alt="Nothing Guard | Intelligent Anti-Theft & Device Protection" width="90%">
 
 ---
+
 ### NOTHING GUARD
 <img src="https://raw.githubusercontent.com/ajkumarnath/Nothing-Guard/main/assets/branding/nothing-guard-logo.png" alt="Nothing Guard Logo" width="180">
 
@@ -50,27 +51,48 @@ This is a pre-release build for voluntary community testing, not a production re
 - **SIM tamper awareness:** Protection associated with SIM changes.
 - **Intruder Selfie:** User-configured capture feature.
 - **Safe Zone:** Location-aware protection preferences.
-- **Remote SMS Control:** Trusted-number commands using ordinary SMS messages.
+- **Remote SMS Control:** Trusted-number commands, with the notification-processing limitation explained below.
 
 Feature availability depends on Android version, device hardware, manufacturer restrictions, permissions and user configuration.
 
+## Important installation information
+
+**Before installing Nothing Guard, read both documents carefully:**
+
+- [Privacy Policy](PRIVACY_POLICY.md)
+- [Permission and Special-Access Disclosures](PERMISSION_DISCLOSURES.md)
+
+These documents describe information the app may process, the permissions and special access it uses, and important behaviour of the current release. In particular, the Notification Listener may inspect message notifications and evaluate potential remote-command text when Remote SMS Control is armed and Notification Listener access is enabled. Messaging notifications, potentially including RCS, may be considered.
+
+**Google Play Protect notice:** Because this APK is distributed outside Google Play, Play Protect may warn about it or block the initial installation. First verify that the APK came from the official Nothing Guard release and check its published SHA-256 checksum. If you still decide to proceed and Play Protect is blocking installation, you may need to temporarily pause Play Protect app scanning through the Google Play Store's Play Protect settings. This reduces protection while paused. Re-enable Play Protect immediately after installation. Do not install the APK if its source or integrity cannot be verified.
+
+[Read the Privacy Policy](PRIVACY_POLICY.md) · [Review Permission Disclosures](PERMISSION_DISCLOSURES.md) · [Explore the Nothing Guard case study](https://ajkumarnath.github.io/case-studies/nothing-guard.html)
+
 ## Download and install
 
-1. Review [the product disclaimer](DISCLAIMER.md) and [release notes](RELEASE_NOTES.md).
+1. Read [Privacy Policy](PRIVACY_POLICY.md), [Permission Disclosures](PERMISSION_DISCLOSURES.md), and [the product disclaimer](DISCLAIMER.md) before installation.
 2. Download the APK from the [v3.4.42 Community Testing release](https://github.com/ajkumarnath/Nothing-Guard/releases/tag/v3.4.42).
-3. If Android requests it, allow installation from the source used to open the APK.
-4. Install and follow the in-app setup instructions.
-5. Grant only permissions needed for the features you choose.
+3. Verify the APK's SHA-256 checksum shown below against the published release information.
+4. If Android requests it, allow installation from the source used to open the APK.
+5. Install and follow the in-app setup instructions.
+6. Grant only permissions needed for the features you choose.
 
 **Compatibility:** Android 8.0 (API 26) or later. Target SDK 37. Some features require compatible hardware and additional permissions. Android may restrict background activity or device-control behaviours.
 
-## Remote SMS limitations
+## Remote command and notification processing
 
-Remote commands use ordinary SMS text messages from trusted numbers. **RCS chats and other internet-based messaging formats are not supported by the currently documented implementation.**
+The SMS receiver processes incoming SMS commands from trusted numbers when Remote SMS Control is armed. Separately, the current Notification Listener can inspect posted notification titles and message text, attempt to parse potential remote-command text, and pass a matching command to the handler if the displayed sender can be matched to a trusted contact. As a result, this version does **not** technically restrict remote-command processing to ordinary SMS broadcasts. Messaging notifications, potentially including RCS or notifications from other messaging apps, may be evaluated when the required access and feature state are enabled.
+
+Review the [Privacy Policy](PRIVACY_POLICY.md) and [Permission Disclosures](PERMISSION_DISCLOSURES.md) for the complete explanation before enabling Notification Listener access or Remote SMS Control.
 
 ## Privacy and permissions
 
-Depending on enabled features, Nothing Guard may request SMS, camera, location, notifications, Accessibility, Device Admin or display-over-other-apps access. Review each Android permission prompt and enable only what you understand and intend to use.
+Depending on enabled features, Nothing Guard may request SMS, contacts, phone state, camera, location, notifications, Accessibility, Notification Listener, Device Administrator, display-over-other-apps, battery-optimisation exemption and other Android special access. Review each Android permission prompt and enable only what you understand and intend to use.
+
+- [Privacy Policy](PRIVACY_POLICY.md)
+- [Permission and Special-Access Disclosures](PERMISSION_DISCLOSURES.md)
+- [Product Disclaimer](DISCLAIMER.md)
+- [Nothing Guard Case Study](https://ajkumarnath.github.io/case-studies/nothing-guard.html)
 
 ## Release integrity
 
@@ -83,6 +105,6 @@ SHA-256:
 
 ## Project boundaries
 
-This repository provides public-facing product information, screenshots and release distribution. It does not publish Android source code, project archives, signing keys, credentials or security-sensitive implementation details. Nothing Guard is independent and is not affiliated with or endorsed by Nothing Technology Limited, Google or Android.
+This repository provides public-facing product information, documentation and release distribution. It does not publish Android source code, project archives, signing keys, credentials or security-sensitive implementation details. Nothing Guard is independent and is not affiliated with or endorsed by Nothing Technology Limited, Google or Android.
 
 Read [DISCLAIMER.md](DISCLAIMER.md) before installing.
