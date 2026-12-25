@@ -53,6 +53,9 @@ Feature availability and behaviour may evolve during development. This repositor
 ### Intruder Selfie
 ![Intruder Selfie Settings](screenshots/06-intruder-selfie-settings.png)
 
+### Safe Zone
+![Safe Zone Settings](screenshots/08-safe-zone-preferences.png)
+
 ### App Preferences
 ![App Preferences](screenshots/07-app-preferences.png)
 
