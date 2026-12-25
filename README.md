@@ -14,7 +14,21 @@
 
 **An independently developed Android device-protection application.**
 
-[Download Community Testing APK](https://github.com/ajkumarnath/Nothing-Guard/releases/download/v3.4.42/NothingGuard-v3.4.42-Community-PreRelease.apk) · [Release details](https://github.com/ajkumarnath/Nothing-Guard/releases/tag/v3.4.42) · [Read disclaimer](DISCLAIMER.md)
+<p align="center">
+  <a href="https://github.com/ajkumarnath/Nothing-Guard/releases/download/v3.4.42/NothingGuard-v3.4.42-Community-PreRelease.apk">
+    <img src="https://img.shields.io/badge/⬇%20DOWNLOAD%20THE%20APK-Community%20Testing-16A34A?style=for-the-badge&logo=android&logoColor=white" alt="Download Nothing Guard APK">
+  </a>
+  &nbsp;
+  <a href="https://ajkumarnath.github.io/case-studies/nothing-guard.html">
+    <img src="https://img.shields.io/badge/EXPLORE-Product%20Case%20Study-30363D?style=for-the-badge&logo=githubpages&logoColor=white" alt="Explore Nothing Guard case study">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ajkumarnath/Nothing-Guard/releases/tag/v3.4.42">Release details</a>
+  &nbsp; · &nbsp;
+  <a href="DISCLAIMER.md">Read disclaimer</a>
+</p>
 
 </div>
 
