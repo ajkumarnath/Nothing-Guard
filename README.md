@@ -36,7 +36,7 @@ The project focuses on practical, user-controlled protection features with a cle
 | Development Stage | 🟢 Active Development |
 | Release Availability | Not publicly released |
 | Source Code | Private Repository |
-| Remote Control | Ordinary SMS only |
+| Remote Activation | Ordinary SMS only |
 
 Nothing Guard is an actively developed Android device-protection application. Current work focuses on protection reliability, device compatibility, user experience and security refinement.
 
