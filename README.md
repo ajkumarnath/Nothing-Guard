@@ -4,8 +4,6 @@
 
 <p>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
 
-<p><strong><span>Nothing Guard</span></strong></p>
-
 <img src="https://raw.githubusercontent.com/ajkumarnath/Nothing-Guard/main/assets/branding/nothing-guard-logo.png" alt="Nothing Guard Logo" width="180">
 
 ### Intelligent Anti-Theft &amp; Device Protection
