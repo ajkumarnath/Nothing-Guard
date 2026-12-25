@@ -20,21 +20,26 @@ The project focuses on practical, user-controlled protection features with a cle
 
 ## 🚀 Development Status
 
-| Detail | Status |
+| Project Information | Current Status |
 |---|---|
 | Application | Nothing Guard |
-| Current Version | **3.4.41** |
+| Current App Version | **3.4.41** |
 | Version Code | **82** |
 | Platform | Android |
-| Project Status | 🟢 Active Development |
-| Release Status | Not publicly released |
+| Development Stage | Active Development |
+| Release Availability | Not publicly released |
 | Source Code | Private Repository |
+| Remote Control | Ordinary SMS only |
 
-Nothing Guard is undergoing continued development, refinement,
-compatibility checks and reliability testing.
+Nothing Guard is an actively developed Android device-protection
+application. Development focuses on protection reliability,
+device compatibility, user experience and security refinement.
 
-The version shown above identifies the current approved project
-baseline. It does not indicate a public production release.
+The version displayed above identifies the latest documented
+development build. It should not be interpreted as a public
+production release.
+
+📄 **[Read the Full Disclaimer](DISCLAIMER.md)**
 ---
 
 🛡️ Product Focus
