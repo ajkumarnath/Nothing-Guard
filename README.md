@@ -18,10 +18,23 @@ Nothing Guard is an Android device-protection application being developed to hel
 
 The project focuses on practical, user-controlled protection features with a clean interface inspired by the Nothing design language.
 
-«Development status: In development
-Platform: Android
-Source code: Private repository»
+## 🚀 Development Status
 
+| Detail | Status |
+|---|---|
+| Application | Nothing Guard |
+| Current Version | **3.4.41** |
+| Version Code | **82** |
+| Platform | Android |
+| Project Status | 🟢 Active Development |
+| Release Status | Not publicly released |
+| Source Code | Private Repository |
+
+Nothing Guard is undergoing continued development, refinement,
+compatibility checks and reliability testing.
+
+The version shown above identifies the current approved project
+baseline. It does not indicate a public production release.
 ---
 
 🛡️ Product Focus
