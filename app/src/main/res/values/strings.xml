@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nothing Guard</string>
+    <string name="device_admin_label">Nothing Guard device admin</string>
+    <string name="device_admin_description">Allows Nothing Guard to hide lock-screen notification content when you enable that protection.</string>
+    <string name="accessibility_service_label">Nothing Guard Fake Power Menu</string>
+    <string name="accessibility_service_description">Required to provide advanced security features such as Fake Power Menu shutdown interception to keep the device active and trackable even if a thief tries to turn it off.</string>
+
+    <string name="protection_widget_description">Protection Centre and Safe Zone status</string>
+    <string name="protection_status_widget_label">Protection status</string>
+    <string name="protection_status_widget_description">Overall protection status</string>
+</resources>
