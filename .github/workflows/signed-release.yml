@@ -64,7 +64,7 @@ jobs:
         uses: android-actions/setup-android@v4
 
       - name: Install Android SDK platform
-        run: sdkmanager --channel=3 "platforms;android-37"
+        run: sdkmanager --channel=3 "platforms;android-37.0"
 
       - name: Decode release signing keystore
         env:
