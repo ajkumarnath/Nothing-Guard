@@ -2,11 +2,13 @@
 
 <img src="https://raw.githubusercontent.com/ajkumarnath/Nothing-Guard/main/assets/branding/nothing-guard-banner.png" alt="Nothing Guard | Intelligent Anti-Theft & Device Protection" width="90%">
 
-# Nothing Guard
+<p>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+
+<p><strong><span>Nothing Guard</span></strong></p>
 
 <img src="https://raw.githubusercontent.com/ajkumarnath/Nothing-Guard/main/assets/branding/nothing-guard-logo.png" alt="Nothing Guard Logo" width="180">
 
-### Intelligent Anti-Theft & Device Protection
+### Intelligent Anti-Theft &amp; Device Protection
 
 [![Release](https://img.shields.io/badge/Release-3.4.42-202020.svg)](https://github.com/ajkumarnath/Nothing-Guard/releases/tag/v3.4.42)
 [![Status](https://img.shields.io/badge/Status-Community%20Testing-orange.svg)](https://github.com/ajkumarnath/Nothing-Guard/releases/tag/v3.4.42)
