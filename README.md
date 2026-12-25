@@ -107,4 +107,4 @@ Created and developed by "Ajit Nath" (https://github.com/ajkumarnath).
 
 ---
 
-Nothing Guard — intelligent protection, thoughtfully designed.
+NOTHING GUARD — INTELLIGENT ANTI-THEFT & DEVICE PROTECTION.
