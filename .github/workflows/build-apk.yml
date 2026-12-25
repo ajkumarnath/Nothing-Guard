@@ -1,0 +1,61 @@
+name: Build debug APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Version tag (must match app/module.toml)"
+        required: false
+        default: "v3.4.42"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build-debug-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Read and validate app version
+        id: version_info
+        env:
+          INPUT_TAG: ${{ inputs.release_tag }}
+        run: |
+          VERSION_NAME="$(sed -n 's/^versionName = "\(.*\)"/\1/p' app/module.toml)"
+          VERSION_CODE="$(sed -n 's/^versionCode = \([0-9][0-9]*\)$/\1/p' app/module.toml)"
+          TAG="${INPUT_TAG:-v${VERSION_NAME}}"
+          test "$TAG" = "v${VERSION_NAME}"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+          echo "version_code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK platform
+        run: sdkmanager "platforms;android-37"
+
+      - name: Build debug APK
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon :app:assembleDebug \
+            -PVERSION_NAME="${{ steps.version_info.outputs.version_name }}" \
+            -PVERSION_CODE="${{ steps.version_info.outputs.version_code }}"
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NothingGuard-${{ steps.version_info.outputs.tag }}-Debug-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,154 @@
+name: Build signed community pre-release APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag (must match app/module.toml, e.g. v3.4.42)"
+        required: true
+        default: "v3.4.42"
+        type: string
+      release_title:
+        description: "Release title"
+        required: false
+        default: "Nothing Guard 3.4.42 - Community Testing Pre-release"
+        type: string
+      release_notes:
+        description: "Optional release notes"
+        required: false
+        default: ""
+        type: string
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-signed-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Read and validate app version
+        id: release_info
+        env:
+          INPUT_TAG: ${{ inputs.release_tag }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          VERSION_NAME="$(sed -n 's/^versionName = "\(.*\)"/\1/p' app/module.toml)"
+          VERSION_CODE="$(sed -n 's/^versionCode = \([0-9][0-9]*\)$/\1/p' app/module.toml)"
+          test -n "$VERSION_NAME" && test -n "$VERSION_CODE"
+          TAG="${INPUT_TAG:-$REF_NAME}"
+          test -n "$TAG"
+          EXPECTED_TAG="v${VERSION_NAME}"
+          if [ "$TAG" != "$EXPECTED_TAG" ]; then
+            echo "Tag $TAG does not match app version $EXPECTED_TAG" >&2
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+          echo "version_code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
+          echo "Building $TAG (versionName=$VERSION_NAME, versionCode=$VERSION_CODE)"
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK platform
+        run: sdkmanager "platforms;android-37"
+
+      - name: Decode release signing keystore
+        env:
+          SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+        run: |
+          test -n "$SIGNING_KEYSTORE_BASE64" || { echo "Missing SIGNING_KEYSTORE_BASE64 repository secret." >&2; exit 1; }
+          printf '%s' "$SIGNING_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/nothing-guard-release.p12"
+          test -s "$RUNNER_TEMP/nothing-guard-release.p12"
+
+      - name: Validate signing secrets
+        env:
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: |
+          test -n "$SIGNING_STORE_PASSWORD" || { echo "Missing SIGNING_STORE_PASSWORD repository secret." >&2; exit 1; }
+          test -n "$SIGNING_KEY_ALIAS" || { echo "Missing SIGNING_KEY_ALIAS repository secret." >&2; exit 1; }
+          test -n "$SIGNING_KEY_PASSWORD" || { echo "Missing SIGNING_KEY_PASSWORD repository secret." >&2; exit 1; }
+
+      - name: Build signed release APK
+        env:
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon :app:assembleRelease \
+            -PRELEASE_STORE_FILE="$RUNNER_TEMP/nothing-guard-release.p12" \
+            -PRELEASE_STORE_PASSWORD="$SIGNING_STORE_PASSWORD" \
+            -PRELEASE_KEY_ALIAS="$SIGNING_KEY_ALIAS" \
+            -PRELEASE_KEY_PASSWORD="$SIGNING_KEY_PASSWORD" \
+            -PVERSION_NAME="${{ steps.release_info.outputs.version_name }}" \
+            -PVERSION_CODE="${{ steps.release_info.outputs.version_code }}"
+
+      - name: Verify APK signature and package metadata
+        env:
+          EXPECTED_VERSION_NAME: ${{ steps.release_info.outputs.version_name }}
+          EXPECTED_VERSION_CODE: ${{ steps.release_info.outputs.version_code }}
+        run: |
+          APK="app/build/outputs/apk/release/app-release.apk"
+          test -s "$APK"
+          "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n1)/apksigner" verify --verbose --print-certs "$APK"
+          "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n1)/aapt" dump badging "$APK" | grep -F "versionCode='$EXPECTED_VERSION_CODE'"
+          "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n1)/aapt" dump badging "$APK" | grep -F "versionName='$EXPECTED_VERSION_NAME'"
+
+      - name: Package release APK
+        run: cp app/build/outputs/apk/release/app-release.apk "NothingGuard-${{ steps.release_info.outputs.tag }}-Community-PreRelease.apk"
+
+      - name: Prepare release notes
+        id: notes
+        env:
+          CUSTOM_NOTES: ${{ inputs.release_notes }}
+          TAG_NAME: ${{ steps.release_info.outputs.tag }}
+          VER_NAME: ${{ steps.release_info.outputs.version_name }}
+          VER_CODE: ${{ steps.release_info.outputs.version_code }}
+        run: |
+          if [ -n "$CUSTOM_NOTES" ]; then
+            printf '%s\n' "$CUSTOM_NOTES" > release_body.md
+          else
+            cat > release_body.md <<EOF
+          ## Nothing Guard $TAG_NAME
+          **Community Testing Pre-release**
+          - Version name: $VER_NAME
+          - Version code: $VER_CODE
+          - This build is intended for community testing and feedback.
+          - Install only if you understand this is a pre-release build.
+          EOF
+          fi
+
+      - name: Publish GitHub pre-release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.release_info.outputs.tag }}
+          name: ${{ inputs.release_title != '' && inputs.release_title || steps.release_info.outputs.tag }}
+          body_path: release_body.md
+          draft: false
+          prerelease: true
+          generate_release_notes: false
+          files: NothingGuard-${{ steps.release_info.outputs.tag }}-Community-PreRelease.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NothingGuard-${{ steps.release_info.outputs.tag }}-Signed-APK
+          path: NothingGuard-${{ steps.release_info.outputs.tag }}-Community-PreRelease.apk
+          if-no-files-found: error
+          retention-days: 30
