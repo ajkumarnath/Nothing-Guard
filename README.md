@@ -1,132 +1,175 @@
-<p align="center">
-  <img src="assets/branding/nothing-guard-banner.png"
-       alt="Nothing Guard - Intelligent Anti-Theft & Device Protection"
-       width="100%">
-</p>
+<div align="center">
 
-<p align="center">
-  <img src="assets/branding/nothing-guard-logo.png"
-       alt="Nothing Guard Logo"
-       width="120">
-</p>
+<img src="brand-assets/nothing_guard_launcher_icon.png" width="96" height="96" alt="Nothing Guard Logo" />
 
-NOTHING GUARD
+# Nothing Guard
 
-Intelligent Anti-Theft & Device Protection
+### Android anti-theft and device protection suite
 
-Nothing Guard is an Android device-protection application being developed to help users protect their phones and respond to potential theft or unauthorized handling.
+[![Android Min SDK](https://img.guards.io/badge/Min%20SDK-26%20%28Android%208.0%2B%29-brightgreen.svg)](https://developer.android.com)
+[![Target SDK](https://img.guards.io/badge/Target%20SDK-37%20%28Android%2017%29-blue.svg)](https://developer.android.com)
+[![Language](https://img.guards.io/badge/Language-Kotlin%20100%25-purple.svg)](https://kotlinlang.org/)
+[![UI Framework](https://img.guards.io/badge/UI-Jetpack%20Compose-darkgreen.svg)](https://developer.android.com/jetpack/compose)
 
-The project focuses on practical, user-controlled protection features with a clean interface inspired by the Nothing design language.
+*Nothing Guard is an open-source Android security app that counters common phone theft tactics: physical power-offs, charger disconnects, pocket snatches, and SIM swaps. It captures evidence locally and lets you control the device remotely over SMS without relying on external tracking servers.*
 
-## 🚀 Development Status
-
-<p>
-  <img src="https://img.shields.io/badge/Development-Active-brightgreen?style=for-the-badge" alt="Active Development">
-  <img src="https://img.shields.io/badge/Android-Application-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android Application">
-  <img src="https://img.shields.io/badge/Version-3.4.41-202020?style=for-the-badge" alt="Version 3.4.41">
-  <img src="https://img.shields.io/badge/Version%20Code-82-555555?style=for-the-badge" alt="Version Code 82">
-</p>
-
-| Project Information | Current Status |
-|---|---|
-| Application | Nothing Guard |
-| Current App Version | **3.4.41** |
-| Version Code | **82** |
-| Platform | Android |
-| Development Stage | 🟢 Active Development |
-| Release Availability | Not publicly released |
-| Source Code | Private Repository |
-| Remote Activation | Ordinary SMS only |
-
-Nothing Guard is an actively developed Android device-protection application. Current work focuses on protection reliability, device compatibility, user experience and security refinement.
-
-The version shown above identifies the latest documented development build. It is **not a public production release**.
-
-📄 **[Read the Full Disclaimer](DISCLAIMER.md)**
+</div>
 
 ---
 
-🛡️ Product Focus
+## Features
 
-Nothing Guard is being designed around several layers of device protection:
+### Fake power menu and decoy shutdown
+* Intercepts physical power button long-presses before the system power dialog appears.
+* Shows a realistic stock Pixel power menu with Power off, Restart, Lockdown, and Emergency options.
+* Tapping Power off or Restart triggers a haptic vibration and switches to a pitch-black fullscreen overlay (`DecoyScreenActivity`). The device looks powered down while background security monitors stay active.
 
-- Theft and movement awareness: Protection concepts designed to detect suspicious device handling.
-- Charging protection: Alerts and safeguards associated with unexpected charging disconnection.
-- Safe Zone: Location-aware protection behaviour for trusted environments.
-- Device protection controls: A central place to review and manage available protection modes.
-- Remote management: Planned trusted-device management capabilities.
-- Status at a glance: App and home-screen widgets designed to communicate protection status.
+### Pocket snatch detection
+* Uses proximity and accelerometer sensors to detect when the phone is pulled from a pocket or bag.
+* Configurable 5-second arming delay and 3-second grace period prevent false alarms.
+* Fires a max-volume siren (`SecurityAlertService`) with an optional camera strobe flash.
 
-Feature availability and behaviour may evolve during development. This repository describes the product at a high level and is not a technical implementation guide.
+### Charging disconnect monitor
+* Watches USB and wireless charging connections in real time.
+* Triggers an alarm immediately if the charging cable is unplugged while armed.
 
-✨ Design Principles
+### SIM tamper detection
+* Tracks SIM subscription state through `TelephonyManager` and `SubscriptionManager`.
+* Detects SIM card removals and slot swaps, sending an SMS alert to a designated backup contact.
 
-- Clear protection status and understandable controls.
-- User-authorised actions and explicit security boundaries.
-- Reliable behaviour across supported Android versions.
-- Minimal, consistent interface design.
-- Privacy-conscious handling of device and account information.
+### Intruder selfie and evidence capture
+* Uses CameraX to capture a front-camera photo or a 3-second HD video after two failed lock screen attempts.
+* Stores timestamped files in local storage (`DCIM/NothingGuard`) and queues them for Google Drive backup.
 
-## 📱 Screenshots
+### Google Drive cloud backup
+* Backs up intruder photos, videos, and diagnostic logs to a dedicated legacy `NothingGuard` folder in your personal Google Drive.
+* Uses OAuth 2.0 with minimal `drive.file` scope.
 
-### Home Dashboard
-![Nothing Guard Home Dashboard](screenshots/01-home-dashboard.png)
+### Remote SMS control
+* Accepts commands from trusted contact numbers even when offline or without mobile data.
+* `LOCK`, `LOCKDOWN`, or `LOST`: locks the screen through Device Admin policy.
+* `SIREN`, `ALARM`, `SOUND`, or `RING`: sounds the emergency siren at max volume.
+* `STOP`, `SILENCE`, `DISARM`, or `MUTE`: silences an active alarm remotely.
+* `LOCATION`, `TRACK`, `GPS`, `LOCATE`, or `WHERE`: enables Location and Mobile Data (via `WRITE_SECURE_SETTINGS`), settles satellite fixes, and texts back a Google Maps link (`https://maps.google.com/maps?q=loc:LAT,LNG&z=17`).
+* Includes an in-app setup helper and copyable ADB command for granting `WRITE_SECURE_SETTINGS`:
+  ```bash
+  adb shell pm grant com.nothing.guard android.permission.WRITE_SECURE_SETTINGS
+  ```
 
-### SIM Tamper Protection
-![SIM Tamper Settings](screenshots/02-sim-tamper-settings.png)
+### Safe Zones
+* Relaxes some alarms at home and arms them when you leave, so you don't have to flip switches by hand.
+* Home is set from your current GPS fix with a 100 to 500 m radius (150 m by default). It is detected with a geofence and, optionally, your home Wi-Fi network.
+* At home, only Pocket Snatch and the persistent charger alarm can pause. SIM tamper, Intruder Selfie and the one-time charger alarm never pause.
+* Away from home, Pocket Snatch and the charger alarm arm themselves. You can also let SIM tamper and Intruder Selfie turn on when you leave. These stay on until you turn them off.
+* Your own switches are never overwritten by a pause. A ringing alarm or a running pocket countdown is never interrupted.
+* Mock locations are ignored. Background location permission is needed for the geofence, and precise location is needed to read the Wi-Fi network.
 
-### Pocket Snatch Protection
-![Pocket Snatch Settings](screenshots/03-pocket-snatch-settings.png)
-
-### Remote SMS Control
-![Remote SMS Control](screenshots/04-remote-sms-control.png)
-
-### Charging Guard
-![Charging Guard Settings](screenshots/05-charging-guard-settings.png)
-
-### Intruder Selfie
-![Intruder Selfie Settings](screenshots/06-intruder-selfie-settings.png)
-
-### Safe Zone
-![Safe Zone Settings](screenshots/08-safe-zone-preferences.png)
-
-### App Preferences
-![App Preferences](screenshots/07-app-preferences.png)
-
-🧭 Development Roadmap
-
-- [x] Establish product identity and public project page
-- [ ] Complete and validate core protection experience
-- [ ] Refine onboarding and protection-status presentation
-- [ ] Continue compatibility and reliability testing
-- [ ] Prepare public release information
-- [ ] Publish installation and support guidance when available
-
-🔒 Security & Repository Policy
-
-This is a public product showcase, not the application source repository.
-
-The following remain private and will not be published here:
-
-- Application source code and project archives
-- Signing keys, passwords, tokens and credentials
-- Sensitive security logic and internal command protocols
-- Private backend configuration and infrastructure secrets
-- Personal or device-identifying data
-
-Do not submit vulnerabilities containing sensitive details in public issues. A responsible private reporting channel will be provided when one is established.
-
-📌 Project Status
-
-Nothing Guard is under active development. No public release or download is announced through this repository at this time.
-
-👨‍💻 Project
-
-Created and developed by "Ajit Nath" (https://github.com/ajkumarnath).
-
-- Developer profile: https://github.com/ajkumarnath
-- LinkedIn: https://www.linkedin.com/in/ajitamitnath/
 
 ---
 
-NOTHING GUARD — INTELLIGENT ANTI-THEFT & DEVICE PROTECTION.
+## Design and interface
+
+The UI is built with Jetpack Compose and Material 3:
+* Supports Material You dynamic colors along with custom theme palettes.
+* Pure dark and AMOLED modes save battery on OLED screens.
+* Audio playback enforces maximum alarm volume every 500ms, holds a CPU `PARTIAL_WAKE_LOCK`, and requests transient exclusive audio focus.
+
+---
+
+## Architecture and tech stack
+
+```mermaid
+flowchart TD
+    subgraph Triggers ["Detection & Triggers"]
+        T1["Motion & Snatch Sensors"]
+        T2["Power Button & Charger Events"]
+        T3["Failed Unlock & SIM Tamper"]
+        T4["Offline SMS Commands"]
+        T5["Home Geofence & Wi-Fi"]
+    end
+
+    subgraph Core ["Nothing Guard Core Engine"]
+        S1["Security Monitor Service"]
+        S2["Alert & Siren Controller"]
+        S3["CameraX Capture Engine"]
+        S4["Safe Zones Controller"]
+    end
+
+    subgraph Actions ["Response & Cloud Sync"]
+        R1["Pitch-Black Decoy Screen"]
+        R2["Max-Volume Siren & Strobe"]
+        R3["Google Drive Cloud Backup"]
+    end
+
+    T1 --> S1
+    T2 --> S1
+    T4 --> S1
+    T5 --> S4
+    S4 --> S1
+    T3 --> S3
+    S1 --> S2
+    S1 --> R1
+    S2 --> R2
+    S3 --> R3
+```
+
+* **Architecture:** MVVM and Clean Architecture with Kotlin Coroutines and StateFlow.
+* **UI:** Jetpack Compose with Material 3 components and Navigation Compose.
+* **Background services:** Android Foreground Services (`START_STICKY`, `FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK`) with CPU `WakeLock` management.
+* **Hardware interception:** Custom `AccessibilityService` (`PowerButtonAccessibilityService`) for global power key events.
+* **Hardware APIs:** CameraX, SensorManager, TelephonyManager, AudioManager, FusedLocationProviderClient.
+
+---
+
+## Building and running from source
+
+### Prerequisites
+* Android Studio Ladybug (2024.2.1) or newer
+* JDK 17+
+* Android SDK 37 (Android 15)
+
+### Setup
+
+1. **Open the project:**
+   * Extract the supplied Nothing Guard project archive.
+   * Launch Android Studio, select **Open**, and navigate to the extracted `project` directory.
+
+2. **Build debug APK:**
+   ```bash
+   ./gradlew assembleDebug
+   ```
+
+3. **Install on device or emulator:**
+   ```bash
+   ./gradlew installDebug
+   ```
+
+---
+
+## Privacy and security
+
+* **No telemetry:** Nothing Guard includes no third-party tracking, analytics, or remote data collection libraries.
+* **Local storage:** Security logs, photos, and settings stay on your device or in your personal Google Drive account.
+* **Owner authentication:** Alarms require native PIN, pattern, or biometric unlock to disarm.
+
+
+### Nothing Guard Lost Protocol (Nothing Phone 4a)
+
+The exact trusted-contact SMS command `ACTIVATE Lost Protocol` starts the existing emergency siren and adds:
+* A rapid red/near-black full-screen pulse using the Android overlay window. The user must grant **Display over other apps** permission first.
+* A rapid camera torch strobe. Camera permission must already be granted.
+* Rapid flashing across all six Nothing Phone (4a) Glyph Bar segments (A1-A6) using the supplied Nothing Glyph SDK 2.0 AAR.
+
+The pulse timing is intentionally kept below three complete flash cycles per second. Flashing lights can still affect people with photosensitive conditions; do not look directly into the camera flash.
+
+The Glyph integration deliberately uses `GlyphManager` and the Phone (4a) device identifier `Glyph.DEVICE_25111`. The supplied Matrix SDK also contains Matrix APIs, but the standard Phone (4a) uses the six-segment Glyph Bar; the Matrix-specific path is for Phone (3) and Phone (4a) Pro. Nothing documents Glyph SDK use as foreground-only, so background-triggered Glyph control must be validated on the actual phone firmware and may be rejected by the OEM service even though the alarm foreground service is running.
+
+To test Glyph access during development, enable Nothing's temporary Glyph debug mode on the phone:
+```bash
+adb shell settings put global nt_glyph_interface_debug_enable 1
+```
+The debug switch expires automatically. The project keeps its original application ID and Kotlin package names to preserve existing app data and integrations while changing the user-facing brand to Nothing Guard.
+
+### Android 17
+
+The app module is configured with `compileSdk = 37` and `targetSdk = 37`. Install Android SDK Platform 37 and Build Tools 37 in Android Studio before building. The original minimum Android version is retained; the Glyph SDK is guarded to Nothing-compatible Android 14+ devices.
