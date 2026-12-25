@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Database cylinder -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.7"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M3.5,5.5 C3.5,3.9 7.3,2.7 12,2.7 C16.7,2.7 20.5,3.9 20.5,5.5 C20.5,7.1 16.7,8.3 12,8.3 C7.3,8.3 3.5,7.1 3.5,5.5 Z M3.5,5.5 V17.8 C3.5,19.5 7.3,20.8 12,20.8 C13,20.8 14,20.7 14.9,20.5 M20.5,5.5 V10.2 M3.5,11.5 C3.5,13.2 7.3,14.5 12,14.5 C13.1,14.5 14.1,14.4 15,14.2 M3.5,15.8 C3.5,17.5 7.3,18.8 12,18.8" />
+    <!-- Shield sits directly on the front face of the database -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.55"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M17.3,10.1 L21,11.5 V14.5 C21,17.1 19.5,19.1 17.3,20.4 C15.1,19.1 13.6,17.1 13.6,14.5 V11.5 Z M15.6,15.1 L16.8,16.3 L19.1,13.9" />
+</vector>

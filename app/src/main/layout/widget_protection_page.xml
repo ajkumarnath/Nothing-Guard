@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='utf-8'?>
+<FrameLayout xmlns:ns0="http://schemas.android.com/apk/res/android" ns0:id="@+id/widget_root" ns0:layout_width="match_parent" ns0:layout_height="match_parent" ns0:background="@drawable/widget_translucent_background">
+    <LinearLayout ns0:id="@+id/widget_content" ns0:layout_width="match_parent" ns0:layout_height="match_parent" ns0:orientation="vertical" ns0:gravity="top" ns0:paddingStart="15dp" ns0:paddingEnd="15dp" ns0:paddingTop="8dp" ns0:paddingBottom="8dp">
+        <FrameLayout ns0:layout_width="match_parent" ns0:layout_height="24dp">
+            <TextView ns0:id="@+id/widget_heading" ns0:layout_width="match_parent" ns0:layout_height="match_parent" ns0:text="PROTECTION CENTRE" ns0:textColor="#D9FFFFFF" ns0:textSize="7sp" ns0:translationY="-2dp" ns0:letterSpacing="0.10" ns0:gravity="center" />
+            <ImageButton ns0:id="@+id/widget_previous" ns0:layout_width="20dp" ns0:layout_height="20dp" ns0:layout_gravity="start|center_vertical" ns0:background="@android:color/transparent" ns0:src="@drawable/ng_widget_arrow_left" ns0:contentDescription="Previous widget screen" ns0:padding="3dp" ns0:scaleType="fitCenter" ns0:visibility="gone" />
+            <ImageButton ns0:id="@+id/widget_next" ns0:layout_width="20dp" ns0:layout_height="20dp" ns0:layout_gravity="end|center_vertical" ns0:background="@android:color/transparent" ns0:src="@drawable/ng_widget_arrow_right" ns0:contentDescription="Next widget screen" ns0:padding="3dp" ns0:scaleType="fitCenter" ns0:visibility="gone" />
+        </FrameLayout>
+        <LinearLayout ns0:layout_width="match_parent" ns0:layout_height="wrap_content" ns0:layout_marginTop="2dp" ns0:orientation="horizontal" ns0:gravity="center_vertical">
+            <LinearLayout ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_weight="1" ns0:orientation="vertical" ns0:gravity="center_vertical">
+                <TextView ns0:id="@+id/widget_primary" ns0:layout_width="match_parent" ns0:layout_height="wrap_content" ns0:layout_weight="0" ns0:gravity="start|center_vertical" ns0:text="PROTECTED" ns0:textColor="#FFFFFF" ns0:textSize="16sp" ns0:maxLines="2" ns0:includeFontPadding="false" ns0:textStyle="bold" />
+                <TextView ns0:id="@+id/widget_subtitle" ns0:layout_width="match_parent" ns0:layout_height="wrap_content" ns0:layout_marginTop="2dp" ns0:text="0 OF 6 FEATURES ACTIVE" ns0:textColor="#B3FFFFFF" ns0:textSize="8.5sp" />
+            </LinearLayout>
+            <FrameLayout ns0:layout_width="30dp" ns0:layout_height="30dp" ns0:layout_marginStart="5dp">
+                <ImageView ns0:id="@+id/widget_protected_icon" ns0:layout_width="match_parent" ns0:layout_height="match_parent" ns0:contentDescription="Protection status" ns0:scaleType="fitCenter" />
+                <ImageView ns0:id="@+id/widget_safe_zone_icon" ns0:layout_width="match_parent" ns0:layout_height="match_parent" ns0:visibility="gone" ns0:contentDescription="Safe Zone" ns0:scaleType="fitCenter" />
+            </FrameLayout>
+        </LinearLayout>
+        <TextView ns0:layout_width="match_parent" ns0:layout_height="1dp" ns0:layout_marginTop="5dp" ns0:layout_marginBottom="5dp" ns0:background="#55FFFFFF" ns0:text="" />
+        <LinearLayout ns0:id="@+id/widget_feature_rows" ns0:layout_width="match_parent" ns0:layout_height="0dp" ns0:layout_weight="1" ns0:orientation="vertical" ns0:gravity="center_vertical">
+            <LinearLayout ns0:layout_width="match_parent" ns0:layout_height="0dp" ns0:layout_weight="1" ns0:gravity="center_vertical" ns0:orientation="horizontal" ns0:layout_marginBottom="-1dp">
+                <TextView ns0:id="@+id/widget_row_one_label" ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_weight="1" ns0:text="SIM PROTECTION" ns0:textColor="#E6FFFFFF" ns0:textSize="8.5sp" />
+                <TextView ns0:id="@+id/widget_row_one_value" ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="OFF" ns0:textColor="#FFFFFF" ns0:textSize="8.5sp" />
+            </LinearLayout>
+            <LinearLayout ns0:layout_width="match_parent" ns0:layout_height="0dp" ns0:layout_weight="1" ns0:gravity="center_vertical" ns0:orientation="horizontal" ns0:layout_marginBottom="-1dp">
+                <TextView ns0:id="@+id/widget_row_two_label" ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_weight="1" ns0:text="POCKET SNATCH" ns0:textColor="#E6FFFFFF" ns0:textSize="8.5sp" />
+                <TextView ns0:id="@+id/widget_row_two_value" ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="OFF" ns0:textColor="#FFFFFF" ns0:textSize="8.5sp" />
+            </LinearLayout>
+            <LinearLayout ns0:layout_width="match_parent" ns0:layout_height="0dp" ns0:layout_weight="1" ns0:gravity="center_vertical" ns0:orientation="horizontal" ns0:layout_marginBottom="-1dp">
+                <TextView ns0:id="@+id/widget_row_three_label" ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_weight="1" ns0:text="CHARGING GUARD" ns0:textColor="#E6FFFFFF" ns0:textSize="8.5sp" />
+                <TextView ns0:id="@+id/widget_row_three_value" ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="OFF" ns0:textColor="#FFFFFF" ns0:textSize="8.5sp" />
+            </LinearLayout>
+            <LinearLayout ns0:layout_width="match_parent" ns0:layout_height="0dp" ns0:layout_weight="1" ns0:gravity="center_vertical" ns0:orientation="horizontal" ns0:layout_marginBottom="-1dp">
+                <TextView ns0:id="@+id/widget_row_four_label" ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_weight="1" ns0:text="REMOTE SMS CONTROL" ns0:textColor="#E6FFFFFF" ns0:textSize="8.5sp" />
+                <TextView ns0:id="@+id/widget_row_four_value" ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="OFF" ns0:textColor="#FFFFFF" ns0:textSize="8.5sp" />
+            </LinearLayout>
+            <LinearLayout ns0:layout_width="match_parent" ns0:layout_height="0dp" ns0:layout_weight="1" ns0:gravity="center_vertical" ns0:orientation="horizontal" ns0:layout_marginBottom="-1dp">
+                <TextView ns0:id="@+id/widget_row_five_label" ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_weight="1" ns0:text="DECOY POWER OFF" ns0:textColor="#E6FFFFFF" ns0:textSize="8.5sp" />
+                <TextView ns0:id="@+id/widget_row_five_value" ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="OFF" ns0:textColor="#FFFFFF" ns0:textSize="8.5sp" />
+            </LinearLayout>
+            <LinearLayout ns0:layout_width="match_parent" ns0:layout_height="0dp" ns0:layout_weight="1" ns0:gravity="center_vertical" ns0:orientation="horizontal">
+                <TextView ns0:id="@+id/widget_row_six_label" ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_weight="1" ns0:text="INTRUDER SELFIE" ns0:textColor="#E6FFFFFF" ns0:textSize="8.5sp" />
+                <TextView ns0:id="@+id/widget_row_six_value" ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="OFF" ns0:textColor="#FFFFFF" ns0:textSize="8.5sp" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout ns0:id="@+id/widget_safe_zone_details" ns0:layout_width="match_parent" ns0:layout_height="0dp" ns0:layout_weight="1" ns0:orientation="vertical" ns0:gravity="center_vertical" ns0:visibility="gone">
+            <LinearLayout ns0:layout_width="match_parent" ns0:layout_height="0dp" ns0:layout_weight="1" ns0:gravity="center_vertical" ns0:orientation="horizontal" ns0:layout_marginBottom="-0.5dp">
+                <TextView ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_weight="1" ns0:text="CONFIGURED ZONES" ns0:textColor="#E6FFFFFF" ns0:textSize="8.5sp" />
+                <TextView ns0:id="@+id/widget_zone_count" ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="1" ns0:textColor="#FFFFFF" ns0:textSize="8.5sp" />
+            </LinearLayout>
+            <LinearLayout ns0:layout_width="match_parent" ns0:layout_height="0dp" ns0:layout_weight="1" ns0:gravity="center_vertical" ns0:orientation="horizontal" ns0:layout_marginBottom="-0.5dp">
+                <TextView ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_weight="1" ns0:text="STATUS" ns0:textColor="#E6FFFFFF" ns0:textSize="8.5sp" />
+                <TextView ns0:id="@+id/widget_zone_state" ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="ACTIVE" ns0:textColor="#FFFFFF" ns0:textSize="8.5sp" />
+            </LinearLayout>
+            <TextView ns0:layout_width="match_parent" ns0:layout_height="0dp" ns0:layout_weight="1" ns0:gravity="center_vertical" ns0:text="ACTIVE WHEN AWAY" ns0:textColor="#D9FFFFFF" ns0:textSize="8.5sp" ns0:layout_marginBottom="-0.5dp" />
+            <TextView ns0:layout_width="match_parent" ns0:layout_height="1dp" ns0:layout_marginTop="1dp" ns0:layout_marginBottom="2dp" ns0:background="#55FFFFFF" ns0:text="" />
+            <LinearLayout ns0:layout_width="match_parent" ns0:layout_height="0dp" ns0:layout_weight="1" ns0:gravity="center_vertical" ns0:orientation="horizontal" ns0:layout_marginBottom="-1dp">
+                <TextView ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_weight="1" ns0:text="Pocket Snatch" ns0:textColor="#E6FFFFFF" ns0:textSize="8.5sp" />
+                <TextView ns0:id="@+id/widget_away_pocket" ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="ON" ns0:textColor="#FFFFFF" ns0:textSize="8.5sp" />
+            </LinearLayout>
+            <LinearLayout ns0:layout_width="match_parent" ns0:layout_height="0dp" ns0:layout_weight="1" ns0:gravity="center_vertical" ns0:orientation="horizontal" ns0:layout_marginBottom="-1dp">
+                <TextView ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_weight="1" ns0:text="Charger Unplug Alert" ns0:textColor="#E6FFFFFF" ns0:textSize="8.5sp" />
+                <TextView ns0:id="@+id/widget_away_charging" ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="ON" ns0:textColor="#FFFFFF" ns0:textSize="8.5sp" />
+            </LinearLayout>
+            <LinearLayout ns0:layout_width="match_parent" ns0:layout_height="0dp" ns0:layout_weight="1" ns0:gravity="center_vertical" ns0:orientation="horizontal" ns0:layout_marginBottom="-1dp">
+                <TextView ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_weight="1" ns0:text="SIM Protection" ns0:textColor="#E6FFFFFF" ns0:textSize="8.5sp" />
+                <TextView ns0:id="@+id/widget_away_sim" ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="OFF" ns0:textColor="#FFFFFF" ns0:textSize="8.5sp" />
+            </LinearLayout>
+            <LinearLayout ns0:layout_width="match_parent" ns0:layout_height="0dp" ns0:layout_weight="1" ns0:gravity="center_vertical" ns0:orientation="horizontal">
+                <TextView ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_weight="1" ns0:text="Intruder Selfie" ns0:textColor="#E6FFFFFF" ns0:textSize="8.5sp" />
+                <TextView ns0:id="@+id/widget_away_intruder" ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="OFF" ns0:textColor="#FFFFFF" ns0:textSize="8.5sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout ns0:id="@+id/widget_page_indicator" ns0:layout_width="wrap_content" ns0:layout_height="8dp" ns0:layout_gravity="bottom|center_horizontal" ns0:orientation="horizontal" ns0:gravity="center" ns0:layout_marginBottom="8dp" ns0:visibility="gone">
+        <ImageView ns0:id="@+id/widget_dot_protection" ns0:layout_width="6dp" ns0:layout_height="6dp" ns0:src="@drawable/widget_dot_active" ns0:contentDescription="Protection Centre page indicator" />
+        <ImageView ns0:id="@+id/widget_dot_safe_zone" ns0:layout_width="6dp" ns0:layout_height="6dp" ns0:layout_marginStart="5dp" ns0:src="@drawable/widget_dot_inactive" ns0:contentDescription="Safe Zone page indicator" />
+    </LinearLayout>
+</FrameLayout>
