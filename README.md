@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="brand-assets/nothing_guard_launcher_icon.png" width="96" height="96" alt="Nothing Guard Logo" />
+<img src="https://raw.githubusercontent.com/ajkumarnath/Nothing-Guard/main/assets/branding/nothing-guard-banner.png" alt="Nothing Guard | Intelligent Anti-Theft & Device Protection" width="100%">
 
 # Nothing Guard
 
