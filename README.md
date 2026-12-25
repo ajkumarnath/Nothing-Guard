@@ -33,9 +33,28 @@ Feature availability and behaviour may evolve during development. This repositor
 - Minimal, consistent interface design.
 - Privacy-conscious handling of device and account information.
 
-📱 Screenshots
+## 📱 Screenshots
 
-Screenshots will be added here after the public-facing visuals are selected and reviewed.
+### Home Dashboard
+![Nothing Guard Home Dashboard](screenshots/01-home-dashboard.png)
+
+### SIM Tamper Protection
+![SIM Tamper Settings](screenshots/02-sim-tamper-settings.png)
+
+### Pocket Snatch Protection
+![Pocket Snatch Settings](screenshots/03-pocket-snatсh-settings.png)
+
+### Remote SMS Control
+![Remote SMS Control](screenshots/04-remote-sms-control.png)
+
+### Charging Guard
+![Charging Guard Settings](screenshots/05-charging-guard-settings.png)
+
+### Intruder Selfie
+![Intruder Selfie Settings](screenshots/06-intruder-selfie-settings.png)
+
+### App Preferences
+![App Preferences](screenshots/07-app-preferences.png)
 
 🧭 Development Roadmap
 
