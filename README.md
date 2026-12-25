@@ -42,7 +42,7 @@ Feature availability and behaviour may evolve during development. This repositor
 ![SIM Tamper Settings](screenshots/02-sim-tamper-settings.png)
 
 ### Pocket Snatch Protection
-![Pocket Snatch Settings](screenshots/03-pocket-snatсh-settings.png)
+![Pocket Snatch Settings](screenshots/03-pocket-snatch-settings.png)
 
 ### Remote SMS Control
 ![Remote SMS Control](screenshots/04-remote-sms-control.png)
