@@ -1,2 +1,76 @@
-# Nothing-Guard
-Android Device Protection &amp; Anti-Theft Application
+NOTHING GUARD
+
+Intelligent Anti-Theft & Device Protection
+
+Nothing Guard is an Android device-protection application being developed to help users protect their phones and respond to potential theft or unauthorized handling.
+
+The project focuses on practical, user-controlled protection features with a clean interface inspired by the Nothing design language.
+
+«Development status: In development
+Platform: Android
+Source code: Private repository»
+
+---
+
+🛡️ Product Focus
+
+Nothing Guard is being designed around several layers of device protection:
+
+- Theft and movement awareness: Protection concepts designed to detect suspicious device handling.
+- Charging protection: Alerts and safeguards associated with unexpected charging disconnection.
+- Safe Zone: Location-aware protection behaviour for trusted environments.
+- Device protection controls: A central place to review and manage available protection modes.
+- Remote management: Planned trusted-device management capabilities.
+- Status at a glance: App and home-screen widgets designed to communicate protection status.
+
+Feature availability and behaviour may evolve during development. This repository describes the product at a high level and is not a technical implementation guide.
+
+✨ Design Principles
+
+- Clear protection status and understandable controls.
+- User-authorised actions and explicit security boundaries.
+- Reliable behaviour across supported Android versions.
+- Minimal, consistent interface design.
+- Privacy-conscious handling of device and account information.
+
+📱 Screenshots
+
+Screenshots will be added here after the public-facing visuals are selected and reviewed.
+
+🧭 Development Roadmap
+
+- [x] Establish product identity and public project page
+- [ ] Complete and validate core protection experience
+- [ ] Refine onboarding and protection-status presentation
+- [ ] Continue compatibility and reliability testing
+- [ ] Prepare public release information
+- [ ] Publish installation and support guidance when available
+
+🔒 Security & Repository Policy
+
+This is a public product showcase, not the application source repository.
+
+The following remain private and will not be published here:
+
+- Application source code and project archives
+- Signing keys, passwords, tokens and credentials
+- Sensitive security logic and internal command protocols
+- Private backend configuration and infrastructure secrets
+- Personal or device-identifying data
+
+Do not submit vulnerabilities containing sensitive details in public issues. A responsible private reporting channel will be provided when one is established.
+
+📌 Project Status
+
+Nothing Guard is under active development. No public release or download is announced through this repository at this time.
+
+👨‍💻 Project
+
+Created and developed by "Ajit Nath" (https://github.com/ajkumarnath).
+
+- Developer profile: https://github.com/ajkumarnath
+- LinkedIn: https://www.linkedin.com/in/ajitamitnath/
+
+---
+
+Nothing Guard — intelligent protection, thoughtfully designed.
