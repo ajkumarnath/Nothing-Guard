@@ -2,10 +2,9 @@
 
 <img src="https://raw.githubusercontent.com/ajkumarnath/Nothing-Guard/main/assets/branding/nothing-guard-banner.png" alt="Nothing Guard | Intelligent Anti-Theft & Device Protection" width="90%">
 
----
+<img src="https://raw.githubusercontent.com/ajkumarnath/Nothing-Guard/main/assets/branding/nothing-guard-logo.png" alt="Nothing Guard logo" width="170">
 
-### NOTHING GUARD
-<img src="https://raw.githubusercontent.com/ajkumarnath/Nothing-Guard/main/assets/branding/nothing-guard-logo.png" alt="Nothing Guard Logo" width="180">
+# NOTHING GUARD
 
 ### Intelligent Anti-Theft &amp; Device Protection
 
@@ -15,96 +14,105 @@
 
 **An independently developed Android device-protection application.**
 
-<p align="center">
-  <a href="https://github.com/ajkumarnath/Nothing-Guard/releases/download/v3.4.42/NothingGuard-v3.4.42-Community-PreRelease.apk">
-    <img src="https://img.shields.io/badge/⬇%20DOWNLOAD%20THE%20APK-Community%20Testing-16A34A?style=for-the-badge&logo=android&logoColor=white" alt="Download Nothing Guard APK">
-  </a>
-  &nbsp;
-  <a href="https://ajkumarnath.github.io/case-studies/nothing-guard.html">
-    <img src="https://img.shields.io/badge/EXPLORE-Product%20Case%20Study-30363D?style=for-the-badge&logo=githubpages&logoColor=white" alt="Explore Nothing Guard case study">
-  </a>
-</p>
+[![Download APK](https://img.shields.io/badge/DOWNLOAD-Community%20Testing-16A34A?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ajkumarnath/Nothing-Guard/releases/download/v3.4.42/NothingGuard-v3.4.42-Community-PreRelease.apk)
+[![Case Study](https://img.shields.io/badge/EXPLORE-Product%20Case%20Study-30363D?style=for-the-badge&logo=githubpages&logoColor=white)](https://ajkumarnath.github.io/case-studies/nothing-guard.html)
 
-<p align="center">
-  <a href="https://github.com/ajkumarnath/Nothing-Guard/releases/tag/v3.4.42">Release details</a>
-  &nbsp; · &nbsp;
-  <a href="DISCLAIMER.md">Read disclaimer</a>
-</p>
+[Release details](https://github.com/ajkumarnath/Nothing-Guard/releases/tag/v3.4.42) · [Disclaimer](DISCLAIMER.md) · [Privacy Policy](PRIVACY_POLICY.md) · [Permission Disclosures](PERMISSION_DISCLOSURES.md)
 
 </div>
 
 ---
 
+> [!IMPORTANT]
+> **Community Testing Pre-release**
+>
+> Version **3.4.42 (version code 83)** is a voluntary testing build, not a production release. Nothing Guard cannot guarantee theft prevention, prevention of unauthorised access, or device recovery. Review the documentation below before installing or enabling protection features.
+
+## Contents
+
+- [About](#about)
+- [Protection features](#protection-features)
+- [Download and installation](#download-and-installation)
+- [Important notification-processing disclosure](#important-notification-processing-disclosure)
+- [Privacy and permissions](#privacy-and-permissions)
+- [Release integrity](#release-integrity)
+- [Repository boundaries](#repository-boundaries)
+
 ## About
 
-Nothing Guard brings user-controlled device-protection features into one Android application. This public repository is a product showcase and release-distribution page. Application source code and security-sensitive implementation remain private.
+Nothing Guard brings user-controlled device-protection features into one Android application. This public repository is a product showcase, documentation and release-distribution page. Application source code and security-sensitive implementation remain private.
 
-**Current release:** 3.4.42 · **Version code:** 83 · **Channel:** Community Testing Pre-release
+| Release detail | Value |
+|---|---|
+| Application version | **3.4.42** |
+| Version code | **83** |
+| Release channel | Community Testing Pre-release |
+| Minimum Android | Android 8.0 (API 26) |
+| Target SDK | 37 |
+| Package ID | `com.nothing.guard` |
 
-This is a pre-release build for voluntary community testing, not a production release. No guarantee is made that the application will prevent theft, unauthorised access or recover a lost device.
+## Protection features
 
-## Highlights
+| Feature | Purpose |
+|---|---|
+| **Protection dashboard** | Review protection status and available controls. |
+| **Pocket Snatch** | Movement-awareness protection. |
+| **Charging Guard** | Alerts associated with unexpected charging disconnection. |
+| **SIM tamper awareness** | Protection associated with SIM changes. |
+| **Intruder Selfie** | User-configured evidence capture feature. |
+| **Safe Zone** | Location-aware protection preferences. |
+| **Remote SMS Control** | Trusted-contact remote commands. See the important notification-processing disclosure below. |
+| **Protection widgets** | At-a-glance status information on the home screen. |
 
-- **Protection dashboard:** Review protection status and controls.
-- **Pocket Snatch:** Movement-awareness protection.
-- **Charging Guard:** Alerts associated with unexpected charging disconnection.
-- **SIM tamper awareness:** Protection associated with SIM changes.
-- **Intruder Selfie:** User-configured capture feature.
-- **Safe Zone:** Location-aware protection preferences.
-- **Remote SMS Control:** Trusted-number commands, with the notification-processing limitation explained below.
+Feature availability depends on Android version, device hardware, manufacturer restrictions, permissions, network availability and user configuration.
 
-Feature availability depends on Android version, device hardware, manufacturer restrictions, permissions and user configuration.
+## Download and installation
 
-## Important installation information
+1. Read the [Privacy Policy](PRIVACY_POLICY.md), [Permission and Special-Access Disclosures](PERMISSION_DISCLOSURES.md), and [Product Disclaimer](DISCLAIMER.md).
+2. Open the [v3.4.42 Community Testing release](https://github.com/ajkumarnath/Nothing-Guard/releases/tag/v3.4.42).
+3. Download `NothingGuard-v3.4.42-Community-PreRelease.apk`.
+4. Verify the APK's SHA-256 checksum against the value in [Release Integrity](#release-integrity).
+5. If Android requests it, allow installation from the source used to open the APK.
+6. Install the app and follow its in-app setup instructions.
+7. Grant only the permissions and special access required by features you choose to use.
 
-**Before installing Nothing Guard, read both documents carefully:**
+> [!WARNING]
+> **Google Play Protect**
+>
+> Because this APK is distributed outside Google Play, Play Protect may warn about it or block the initial installation. First verify that the APK came from the official Nothing Guard release and check its published SHA-256 checksum. If you independently decide to proceed and Play Protect is blocking installation, you may need to temporarily pause Play Protect app scanning through Google Play Store settings. This reduces protection while paused. Re-enable Play Protect immediately after installation. Do not install the APK if its source or integrity cannot be verified.
 
-- [Privacy Policy](PRIVACY_POLICY.md)
-- [Permission and Special-Access Disclosures](PERMISSION_DISCLOSURES.md)
+## Important notification-processing disclosure
 
-These documents describe information the app may process, the permissions and special access it uses, and important behaviour of the current release. In particular, the Notification Listener may inspect message notifications and evaluate potential remote-command text when Remote SMS Control is armed and Notification Listener access is enabled. Messaging notifications, potentially including RCS, may be considered.
+> [!CAUTION]
+> **Notification Listener access is sensitive.** In version 3.4.42, when Remote SMS Control is armed and Notification Listener access is enabled, the service can inspect posted notification titles and message text, attempt to parse potential remote-command content, and pass a matching command to the handler when the sender can be matched to a trusted contact.
 
-**Google Play Protect notice:** Because this APK is distributed outside Google Play, Play Protect may warn about it or block the initial installation. First verify that the APK came from the official Nothing Guard release and check its published SHA-256 checksum. If you still decide to proceed and Play Protect is blocking installation, you may need to temporarily pause Play Protect app scanning through the Google Play Store's Play Protect settings. This reduces protection while paused. Re-enable Play Protect immediately after installation. Do not install the APK if its source or integrity cannot be verified.
+The SMS receiver processes incoming SMS commands from trusted numbers. Separately, the current Notification Listener provides a notification-text command path. Consequently, this version does **not** technically restrict remote-command processing to ordinary SMS broadcasts. Messaging notifications, potentially including RCS or notifications from other messaging apps, may be evaluated depending on the app, notification content, access and feature state.
 
-[Read the Privacy Policy](PRIVACY_POLICY.md) · [Review Permission Disclosures](PERMISSION_DISCLOSURES.md) · [Explore the Nothing Guard case study](https://ajkumarnath.github.io/case-studies/nothing-guard.html)
-
-## Download and install
-
-1. Read [Privacy Policy](PRIVACY_POLICY.md), [Permission Disclosures](PERMISSION_DISCLOSURES.md), and [the product disclaimer](DISCLAIMER.md) before installation.
-2. Download the APK from the [v3.4.42 Community Testing release](https://github.com/ajkumarnath/Nothing-Guard/releases/tag/v3.4.42).
-3. Verify the APK's SHA-256 checksum shown below against the published release information.
-4. If Android requests it, allow installation from the source used to open the APK.
-5. Install and follow the in-app setup instructions.
-6. Grant only permissions needed for the features you choose.
-
-**Compatibility:** Android 8.0 (API 26) or later. Target SDK 37. Some features require compatible hardware and additional permissions. Android may restrict background activity or device-control behaviours.
-
-## Remote command and notification processing
-
-The SMS receiver processes incoming SMS commands from trusted numbers when Remote SMS Control is armed. Separately, the current Notification Listener can inspect posted notification titles and message text, attempt to parse potential remote-command text, and pass a matching command to the handler if the displayed sender can be matched to a trusted contact. As a result, this version does **not** technically restrict remote-command processing to ordinary SMS broadcasts. Messaging notifications, potentially including RCS or notifications from other messaging apps, may be evaluated when the required access and feature state are enabled.
-
-Review the [Privacy Policy](PRIVACY_POLICY.md) and [Permission Disclosures](PERMISSION_DISCLOSURES.md) for the complete explanation before enabling Notification Listener access or Remote SMS Control.
+Review the [Privacy Policy](PRIVACY_POLICY.md) and [Permission Disclosures](PERMISSION_DISCLOSURES.md) before enabling Notification Listener access or Remote SMS Control. This documentation describes the current implementation; it does not change it.
 
 ## Privacy and permissions
 
-Depending on enabled features, Nothing Guard may request SMS, contacts, phone state, camera, location, notifications, Accessibility, Notification Listener, Device Administrator, display-over-other-apps, battery-optimisation exemption and other Android special access. Review each Android permission prompt and enable only what you understand and intend to use.
+Depending on enabled features, Nothing Guard may request access to SMS, contacts, phone state, camera, location, notifications, Accessibility, Notification Listener, Device Administrator, display-over-other-apps, battery-optimisation exemption and other Android special access.
 
 - [Privacy Policy](PRIVACY_POLICY.md)
 - [Permission and Special-Access Disclosures](PERMISSION_DISCLOSURES.md)
 - [Product Disclaimer](DISCLAIMER.md)
-- [Nothing Guard Case Study](https://ajkumarnath.github.io/case-studies/nothing-guard.html)
+
+Review Android's permission prompts carefully. You can deny or later revoke permissions and special access, but dependent features may become unavailable or limited.
 
 ## Release integrity
 
-APK: `NothingGuard-v3.4.42-Community-PreRelease.apk`
+**APK:** `NothingGuard-v3.4.42-Community-PreRelease.apk`
 
-SHA-256:
+**SHA-256**
 ```text
 6c833c3e77cc71de832fd5922c583231e82bd6b8584c1122e658d2c0ecec5b86
 ```
 
-## Project boundaries
+Always compare the checksum of the downloaded APK with the published value before installation.
 
-This repository provides public-facing product information, documentation and release distribution. It does not publish Android source code, project archives, signing keys, credentials or security-sensitive implementation details. Nothing Guard is independent and is not affiliated with or endorsed by Nothing Technology Limited, Google or Android.
+## Repository boundaries
 
-Read [DISCLAIMER.md](DISCLAIMER.md) before installing.
+This repository provides public-facing product information, documentation and release distribution. It does not publish Android source code, project archives, signing keys, credentials or security-sensitive implementation details.
+
+Nothing Guard is independent and is not affiliated with or endorsed by Nothing Technology Limited, Google LLC or Android.
