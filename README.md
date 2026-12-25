@@ -1,3 +1,15 @@
+<p align="center">
+  <img src="assets/branding/nothing-guard-banner.png"
+       alt="Nothing Guard - Intelligent Anti-Theft & Device Protection"
+       width="100%">
+</p>
+
+<p align="center">
+  <img src="assets/branding/nothing-guard-logo.png"
+       alt="Nothing Guard Logo"
+       width="120">
+</p>
+
 NOTHING GUARD
 
 Intelligent Anti-Theft & Device Protection
