@@ -4,8 +4,6 @@
 
 </div>
 
----
-
 # Nothing Guard
 
 <img src="https://raw.githubusercontent.com/ajkumarnath/Nothing-Guard/main/assets/branding/nothing-guard-logo.png" alt="Nothing Guard Logo" width="180">
