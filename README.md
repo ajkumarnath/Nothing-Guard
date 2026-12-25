@@ -20,26 +20,30 @@ The project focuses on practical, user-controlled protection features with a cle
 
 ## 🚀 Development Status
 
+<p>
+  <img src="https://img.shields.io/badge/Development-Active-brightgreen?style=for-the-badge" alt="Active Development">
+  <img src="https://img.shields.io/badge/Android-Application-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android Application">
+  <img src="https://img.shields.io/badge/Version-3.4.41-202020?style=for-the-badge" alt="Version 3.4.41">
+  <img src="https://img.shields.io/badge/Version%20Code-82-555555?style=for-the-badge" alt="Version Code 82">
+</p>
+
 | Project Information | Current Status |
 |---|---|
 | Application | Nothing Guard |
 | Current App Version | **3.4.41** |
 | Version Code | **82** |
 | Platform | Android |
-| Development Stage | Active Development |
+| Development Stage | 🟢 Active Development |
 | Release Availability | Not publicly released |
 | Source Code | Private Repository |
-| Remote Activation | Ordinary SMS only |
+| Remote Control | Ordinary SMS only |
 
-Nothing Guard is an actively developed Android device-protection
-application. Development focuses on protection reliability,
-device compatibility, user experience and security refinement.
+Nothing Guard is an actively developed Android device-protection application. Current work focuses on protection reliability, device compatibility, user experience and security refinement.
 
-The version displayed above identifies the latest documented
-development build. It should not be interpreted as a public
-production release.
+The version shown above identifies the latest documented development build. It is **not a public production release**.
 
 📄 **[Read the Full Disclaimer](DISCLAIMER.md)**
+
 ---
 
 🛡️ Product Focus
